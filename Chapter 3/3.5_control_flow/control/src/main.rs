@@ -78,24 +78,110 @@
 
 // What is 'counting_up? 
 // this is a loop label, so to prevent it from breaking the outer most loop
-fn main() {
-    let mut count = 0;
-    'counting_up: loop {
-        println!("count = {count}");
-        let mut remaining = 10;
+// fn main() {
+//     let mut count = 0;
+//     'counting_up: loop {
+//         println!("count = {count}");
+//         let mut remaining = 10;
 
-        loop {
-            println!("remaining = {remaining}");
-            if remaining == 9 {
-                break;
-            }
-            if count == 2 {
-                break 'counting_up;
-            }
-            remaining -= 1;
+//         loop {
+//             println!("remaining = {remaining}");
+//             if remaining == 9 {
+//                 break;
+//             }
+//             if count == 2 {
+//                 break 'counting_up;
+//             }
+//             remaining -= 1;
+//         }
+
+//         count += 1;
+//     }
+//     println!("End count = {count}");
+// }
+
+// Loops with while
+// fn main() {
+//     let mut number = 3;
+
+//     while number !=0 {
+//         println!("{number}!");
+
+//         number -=1;
+//     }
+//     println!("LIFTOFF!!!");
+// }
+
+// Looping through collections with a while
+// fn main() {
+//     let a = [10, 20, 30, 40, 50];
+//     let mut index = 0;
+
+//     while index < 5 {
+//         println!("the value at index : {} is: {}", index, a[index]);
+
+//         index += 1;
+//     }
+// }
+
+// Using .rev() to reverse a list 
+// fn main () {
+//     for number in (1..4).rev() {
+//         println!("{number}!");
+//     }
+//     println!("LIFTOFF!!!");
+// }
+
+// Exercise 1 
+// Convert temperatures between Farenheit and Celsius
+
+use std::io;
+
+fn main() {
+    // Ask user if they would like to convert f to c or c to f
+    println!("What would you like to convert? Please input the number");
+    println!("1: Convert °F to °C");
+    println!("2: Convert °C to °F");
+
+    let mut input = String::new();
+
+    io::stdin()
+        .read_line(&mut input)
+        .expect("Failed to read line");
+    
+    match input.trim() {
+        "1" => {
+            println!("What °F is it?");
+            let mut input = String::new();
+            io::stdin()
+                .read_line(&mut input)
+                .expect("Failed to read line");
+
+            let temperature: f64 = input.trim().parse().expect("Please type a valid number");
+            println!("The temperature is: {}°C", convert_farenheit_to_celsius(temperature));
+        },
+        "2" => {
+            println!("What °C is it?");
+            let mut input = String::new();
+            io::stdin()
+                .read_line(&mut input)
+                .expect("Faied to read line");
+
+            let temperature: f64 = input.trim().parse().expect("Please type a valid number");
+            println!("The temperature is: {}°F", convert_celsius_to_farenheit(temperature));
+        },
+        _ => {
+            println!("Input properly sonion");
         }
 
-        count += 1;
     }
-    println!("End count = {count}");
+    // println!("{}", convert_farenheit_to_celsius(67.0));
+}
+
+fn convert_farenheit_to_celsius(farenheit: f64) -> f64{
+    (farenheit - 32.0) * (5.0/9.0)
+}
+
+fn convert_celsius_to_farenheit(celsius: f64) -> f64 {
+    (celsius * 1.8) + 32.0
 }
